@@ -124,6 +124,7 @@ CivicLens-AI/
 │   ├── utils/
 │   │   ├── __init__.py
 │   │   └── validation.py
+│   ├── .env.example
 │   ├── app.py
 │   ├── classifier.py
 │   ├── preprocessing.py
@@ -210,6 +211,7 @@ CivicLens-AI/
 │
 ├── .env.example
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -286,6 +288,7 @@ Open **`http://127.0.0.1:8080/index.html`** in your browser.
 ### Step 8: Configure and Start the Python AI Service (New Terminal)
 ```powershell
 cd CivicLens-AI\ai-service
+Copy-Item .env.example .env
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
