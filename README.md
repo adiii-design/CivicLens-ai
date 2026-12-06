@@ -33,7 +33,7 @@ An AI-powered civic complaint management, geospatial analytics, and public trans
 10. [Security](#10-security)
 11. [Future Enhancements](#11-future-enhancements)
 12. [Project Roadmap](#12-project-roadmap)
-13. [Contribution and License](#13-contribution-and-license)
+13. [Contributions](#13-contribution)
 
 ---
 
@@ -456,14 +456,11 @@ The following improvements are planned for future iterations:
 
 ---
 
-## 13. Contribution and License
+## 13. Contribution
 
-### Contribution Workflow
 1. Fork the repository on GitHub.
 2. Create a feature branch (`git checkout -b feature/your-feature-name`).
 3. Commit your changes with clear messages (`git commit -m "Add feature description"`).
 4. Push to your branch (`git push origin feature/your-feature-name`).
 5. Open a Pull Request describing the changes and test results.
 
-### License
-This project is licensed under the [MIT License](LICENSE).
