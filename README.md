@@ -1,4 +1,3 @@
-<div align="center">
 
 # CivicLens AI
 
@@ -14,8 +13,6 @@ An AI-powered civic complaint management, geospatial analytics, and public trans
 [![HTML5](https://img.shields.io/badge/HTML5-Frontend-3157D5?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-Responsive_UI-6366F1?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![GitHub](https://img.shields.io/badge/GitHub-CivicLens--AI-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/adiii-design/CivicLens-AI)
-
-</div>
 
 ---
 
