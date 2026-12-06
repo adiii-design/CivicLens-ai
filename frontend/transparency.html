@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Transparency Dashboard — CivicLens AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="app-shell" style="display:block;">
+  <!-- Top Public Navigation -->
+  <header class="navbar" id="mainNavbar" style="background-color:#0F172A;border-bottom:1px solid #1E293B;">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand brand--light">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="3"/>
+          </svg>
+        </span>
+        <span>CivicLens AI</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" style="color:#F8FAFC;border-color:#334155;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <nav class="nav-links" aria-label="Public transparency navigation">
+        <a href="index.html" class="nav-link" style="color:#CBD5E1;">Home</a>
+        <a href="transparency.html" class="nav-link active" style="color:#818CF8;">Public Transparency</a>
+        <a href="report.html" class="nav-link" style="color:#CBD5E1;">Report Issue</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;padding-bottom:56px;">
+    <!-- Header Banner -->
+    <section class="welcome-banner">
+      <div>
+        <h1 class="welcome-title">Public Civic Transparency Dashboard</h1>
+        <p class="welcome-subtitle">
+          Explore aggregated civic issue statistics, resolution performance, area trends, and generalized public map insights. No login required.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="report.html" class="btn btn-primary">Report an Issue</a>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Filter Public Data</h2>
+        <div class="filter-bar">
+          <input type="date" id="pubStartDate" class="form-control" style="width:auto;" aria-label="Filter from date" />
+          <select id="pubCategoryFilter" class="form-control filter-select" aria-label="Category filter">
+            <option value="all">All Categories</option>
+            <option value="Roads">Roads</option>
+            <option value="Garbage">Garbage</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Drainage">Drainage</option>
+            <option value="Electricity and Streetlights">Electricity and Streetlights</option>
+            <option value="Public Infrastructure">Public Infrastructure</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="pubAreaFilter" class="form-control filter-select" aria-label="Area filter">
+            <option value="all">All Areas</option>
+          </select>
+          <select id="pubStatusFilter" class="form-control filter-select" aria-label="Status filter">
+            <option value="all">All Statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="pubRefreshBtn">Refresh</button>
+        </div>
+      </div>
+      <div id="pubStatusBanner" class="phase-notice" style="display:none;margin:14px 24px;"></div>
+    </section>
+
+    <!-- Overview KPIs -->
+    <section class="kpi-grid" aria-label="Public overview metrics">
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Total Received</p>
+          <p class="kpi-value" id="pubTotal">0</p>
+          <p class="kpi-meta">Unique public reports</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Resolved</p>
+          <p class="kpi-value" id="pubResolved">0</p>
+          <p class="kpi-meta">Completed issues</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Pending (Submitted)</p>
+          <p class="kpi-value" id="pubPending">0</p>
+          <p class="kpi-meta">Awaiting initial review</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Under Review / Active</p>
+          <p class="kpi-value" id="pubActive">0</p>
+          <p class="kpi-meta" id="pubUnderReviewSub">0 under review</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:24px;">
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Overall Resolution Rate</p>
+          <p class="kpi-value" id="pubResRate">0%</p>
+          <p class="kpi-meta">Resolved ÷ total unique complaints</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div>
+          <p class="kpi-label">Average Resolution Time</p>
+          <p class="kpi-value" id="pubAvgTime">N/A</p>
+          <p class="kpi-meta">Computed from resolved timestamps</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <article class="panel" style="margin-bottom:0;">
+        <div class="panel-header"><h3 class="panel-title">Category-Wise Distribution (Resolved vs Pending)</h3></div>
+        <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="pubChartCategories"></canvas></div></div>
+      </article>
+
+      <article class="panel" style="margin-bottom:0;">
+        <div class="panel-header"><h3 class="panel-title">Monthly Civic Progress Trends</h3></div>
+        <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="pubChartTrends"></canvas></div></div>
+      </article>
+    </section>
+
+    <!-- Public Generalized Map -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Public Civic Issue Map (Privacy-Generalized Areas)</h2>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span> Unresolved</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#10B981;"></span> Resolved</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="pubCivicMap" class="civic-map-container" style="height:420px;" role="region" aria-label="Public civic issue map"></div>
+        <p id="pubMapNote" style="margin-top:10px;font-size:0.84rem;color:#94A3B8;"></p>
+      </div>
+    </section>
+
+    <!-- Area-Wise Performance -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Area-Wise Civic Performance</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Total</th>
+              <th>Resolved</th>
+              <th>Pending</th>
+              <th>Top Issue</th>
+              <th>Resolution Rate</th>
+            </tr>
+          </thead>
+          <tbody id="pubAreasBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recently Resolved & Recent Public Complaints -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Public Civic Reports</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Reference ID</th>
+              <th>Category</th>
+              <th>Area</th>
+              <th>Summary</th>
+              <th>Status</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="pubRecentBody"></tbody>
+        </table>
+      </div>
+      <div id="pubPagination" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid #1E293B;flex-wrap:wrap;gap:12px;"></div>
+    </section>
+
+    <!-- Transparency & Privacy Note -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Methodology &amp; Privacy Notice</h2>
+      </div>
+      <div class="panel-body">
+        <p style="font-size:0.9rem;color:#CBD5E1;margin-bottom:8px;">
+          All metrics on this dashboard are calculated directly from CivicLens AI complaint records (excluding confirmed duplicates to prevent double-counting). Resolution rates and average resolution times reflect records tracked within this application only.
+        </p>
+        <p style="font-size:0.86rem;color:#94A3B8;">
+          <strong>Privacy Protection:</strong> Citizen names, emails, phone numbers, internal administrative remarks, private attachments, and exact street-level coordinates are never exposed on public endpoints. Public map coordinates are generalized to area-level precision.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/transparency.js"></script>
+</body>
+</html>

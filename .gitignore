@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Python virtual environment & cache
+venv/
+.venv/
+ai-service/venv/
+ai-service/.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+backend/.env
+ai-service/.env
+
+# Uploads, logs, backups & runtime artifacts
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.log
+npm-debug.log*
+*.zip
+*.bak
+*.tmp
+*.dump
+dist/
+build/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

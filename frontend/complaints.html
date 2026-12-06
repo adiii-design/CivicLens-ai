@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaints Directory — CivicLens AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Citizen Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Citizen navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand brand--light">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="3"/>
+            </svg>
+          </span>
+          <span>CivicLens AI</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Citizen Portal</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="report.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Report an Issue</span>
+        </a>
+        <a href="complaints.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>My Complaints</span>
+        </a>
+        <a href="#track" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Track Reports</span>
+        </a>
+        <button type="button" class="sidebar-link" data-open-profile>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" data-logout>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title">Complaints &amp; Tracking</h1>
+        </div>
+
+        <div class="topbar-right">
+          <a href="report.html" class="btn btn-primary btn-sm">+ New Report</a>
+        </div>
+      </header>
+
+      <main class="app-content" id="track">
+        <!-- Track Report by Tracking ID -->
+        <section class="panel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Track Report by Tracking ID</h2>
+              <p style="font-size:0.86rem;color:var(--color-text-muted);margin-top:4px;">
+                Enter your CivicLens complaint reference ID (e.g., CL-2026-0001) to view real-time status from MongoDB.
+              </p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form id="trackReportForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;" novalidate>
+              <input
+                type="text"
+                id="trackComplaintIdInput"
+                class="form-control"
+                style="flex:1;min-width:220px;max-width:420px;"
+                placeholder="Enter Tracking ID (e.g., CL-2026-0001)"
+                aria-label="Complaint tracking ID"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="trackReportBtn">Track Report</button>
+            </form>
+            <div id="trackLoadingBox" class="phase-notice" style="display:none;margin-top:14px;">
+              Looking up complaint record in database...
+            </div>
+            <div id="trackResultBox" style="margin-top:16px;"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">My Reported Civic Issues</h2>
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="complaintSearch"
+                class="form-control filter-input"
+                placeholder="Search by ID, title, or location..."
+                aria-label="Search demo complaints"
+              />
+              <select id="categoryFilter" class="form-control filter-select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Roads">Roads</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Electricity and Streetlights">Electricity and Streetlights</option>
+                <option value="Public Infrastructure">Public Infrastructure</option>
+                <option value="Other">Other</option>
+              </select>
+              <select id="statusFilter" class="form-control filter-select" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="complaintsTableBody" data-include-location="true"></tbody>
+            </table>
+          </div>
+          <div id="paginationControls" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--color-border);flex-wrap:wrap;gap:12px;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Complaint Detail Modal -->
+  <div class="modal-backdrop" id="complaintDetailModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Complaint Details</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="complaintModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

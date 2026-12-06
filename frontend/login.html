@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CivicLens AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Branding Panel -->
+    <aside class="auth-brand-panel">
+      <a href="index.html" class="brand brand--light">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="3"/>
+          </svg>
+        </span>
+        <span>CivicLens AI</span>
+      </a>
+
+      <div class="auth-brand-content">
+        <h1 class="auth-brand-title">See the Problem. Report the Issue. Improve the City.</h1>
+        <p class="auth-brand-desc">
+          Access your citizen workspace to submit geo-tagged civic reports, monitor municipal updates, and contribute to safer neighborhoods.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight-item">
+            <span class="auth-highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Real-time complaint status visibility</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span class="auth-highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Photo-backed infrastructure reporting</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span class="auth-highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Prepared for AI severity prioritization</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        CivicLens AI &bull; Smart Civic Problem Detection &amp; Resolution Platform
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Sign in to continue to your CivicLens AI account.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-control form-control--with-icon"
+                placeholder="citizen@civiclens.city"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <p class="form-error" id="loginEmailError"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-control form-control--with-icon form-control--with-toggle"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="loginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <p class="form-error" id="loginPasswordError"></p>
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="auth-link" data-phase-notice="Password recovery">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        </form>
+
+        <div class="phase-notice">
+          <strong>Secure Sign In:</strong> Authenticated sessions use HttpOnly JWT cookies.
+        </div>
+
+        <p class="auth-footer-note">
+          Don&apos;t have an account? <a href="register.html" class="auth-link">Create an account</a>
+        </p>
+        <p class="auth-footer-note" style="margin-top:8px;font-size:0.84rem;">
+          <a href="dashboard.html" class="auth-link">Preview Citizen Dashboard</a> &bull;
+          <a href="index.html" class="auth-link">Back to Home</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

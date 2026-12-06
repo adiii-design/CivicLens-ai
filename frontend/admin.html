@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CivicLens AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page-role="admin">
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Administrator navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand brand--light">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="3"/>
+            </svg>
+          </span>
+          <span>CivicLens Admin</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Municipal Console</span>
+        <button type="button" class="sidebar-link active" data-status-view="All">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="sidebar-link" data-status-view="All">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>All Complaints</span>
+        </button>
+        <button type="button" class="sidebar-link" data-status-view="Submitted">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Submitted Reports</span>
+        </button>
+        <button type="button" class="sidebar-link" data-status-view="Resolved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Resolved Reports</span>
+        </button>
+        <a href="#analyticsSection" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#predictiveInsightsSection" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span>Predictive Insights</span>
+        </a>
+        <a href="map.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Civic Issue Map</span>
+        </a>
+        <a href="#duplicateReviewSection" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Duplicate Review</span>
+        </a>
+
+        <span class="sidebar-section-label" style="margin-top:14px;">Switch View</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Citizen Dashboard</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" data-logout>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title">Administrator Operations</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshAnalyticsBtn">Refresh Data</button>
+          <div class="user-pill">
+            <span class="user-avatar" id="currentUserAvatar">AD</span>
+            <span class="user-pill-name" id="currentUserName">Municipal Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- High-Priority & Critical Alerts Banner -->
+        <div id="priorityAlertsBanner" class="phase-notice" style="display:none;margin-bottom:20px;border-color:#F43F5E;background:rgba(244,63,94,0.12);color:#FECDD3;"></div>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid" aria-label="Municipal report summary">
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Total Reports</p>
+              <p class="kpi-value" id="kpiTotal">0</p>
+              <p class="kpi-meta">Demo queue</p>
+            </div>
+            <div class="kpi-icon" style="background:var(--color-info-soft);color:var(--color-secondary);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Pending Reports</p>
+              <p class="kpi-value" id="kpiPending">0</p>
+              <p class="kpi-meta">Needs triage</p>
+            </div>
+            <div class="kpi-icon" style="background:var(--color-warning-soft);color:var(--color-warning);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">In-Progress Reports</p>
+              <p class="kpi-value" id="kpiProgress">0</p>
+              <p class="kpi-meta">Crew dispatched</p>
+            </div>
+            <div class="kpi-icon" style="background:var(--color-accent-soft);color:#0E7490;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Resolved Reports</p>
+              <p class="kpi-value" id="kpiResolved">0</p>
+              <p class="kpi-meta">Closed tickets</p>
+            </div>
+            <div class="kpi-icon" style="background:var(--color-success-soft);color:var(--color-success);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Extended Phase 4 Analytics KPIs -->
+        <section class="kpi-grid" style="margin-bottom:24px;" aria-label="Resolution performance metrics">
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Active Complaints</p>
+              <p class="kpi-value" id="kpiActive">0</p>
+              <p class="kpi-meta">Unresolved queue</p>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Resolution Rate</p>
+              <p class="kpi-value" id="kpiResolutionPct">0%</p>
+              <p class="kpi-meta">Resolved vs total</p>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Submitted Today</p>
+              <p class="kpi-value" id="kpiToday">0</p>
+              <p class="kpi-meta">New reports today</p>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <p class="kpi-label">Top Issue Category</p>
+              <p class="kpi-value" id="kpiTopCategory" style="font-size:1.25rem;">None</p>
+              <p class="kpi-meta">Most frequent</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Chart.js Analytics Section -->
+        <section id="analyticsSection">
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <h2 class="panel-title">Analytics Filters</h2>
+              <div class="filter-bar">
+                <input type="date" id="analyticsStartDate" class="form-control" style="width:auto;" aria-label="Start date" />
+                <input type="date" id="analyticsEndDate" class="form-control" style="width:auto;" aria-label="End date" />
+              </div>
+            </div>
+            <div id="analyticsStatusBanner" class="phase-notice" style="display:none;margin:14px 24px;"></div>
+          </div>
+
+          <div class="charts-grid">
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Complaint Status Distribution</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartStatusDist"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Issue Category Distribution</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartCategoryDist"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Monthly Complaint Trends</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartMonthlyTrends"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Resolution Performance</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartResolutionPerf"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Priority Distribution</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartPriorityDist"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Priority by Category</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartPriorityByCategory"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Resolution by Priority</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartResolutionByPriority"></canvas></div></div>
+            </article>
+
+            <article class="panel" style="margin-bottom:0;">
+              <div class="panel-header"><h3 class="panel-title">Issue Distribution by Location</h3></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartLocationDist"></canvas></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Phase 3: Hotspot Analytics Section -->
+        <section id="hotspotAnalyticsSection" style="margin-bottom:24px;">
+          <div class="panel" style="margin-bottom:18px;">
+            <div class="panel-header">
+              <h2 class="panel-title">Civic Hotspot Analytics</h2>
+              <a href="map.html" class="btn btn-primary btn-sm">Open Interactive Heatmap &rarr;</a>
+            </div>
+            <div class="panel-body">
+              <div class="kpi-grid" style="margin-bottom:20px;">
+                <article class="kpi-card">
+                  <div>
+                    <p class="kpi-label">Total Hotspots</p>
+                    <p class="kpi-value" id="kpiHotspotsTotal">0</p>
+                    <p class="kpi-meta">Geo-clustered zones</p>
+                  </div>
+                </article>
+                <article class="kpi-card">
+                  <div>
+                    <p class="kpi-label">High-Activity</p>
+                    <p class="kpi-value" id="kpiHotspotsHigh">0</p>
+                    <p class="kpi-meta">Elevated volume</p>
+                  </div>
+                </article>
+                <article class="kpi-card">
+                  <div>
+                    <p class="kpi-label">Critical-Activity</p>
+                    <p class="kpi-value" id="kpiHotspotsCritical">0</p>
+                    <p class="kpi-meta">Urgent cluster focus</p>
+                  </div>
+                </article>
+                <article class="kpi-card">
+                  <div>
+                    <p class="kpi-label">Increasing Activity</p>
+                    <p class="kpi-value" id="kpiHotspotsIncreasing">0</p>
+                    <p class="kpi-meta">Rising 7-day trend</p>
+                  </div>
+                </article>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="chartHotspotAreas"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase 6: AI-Powered Civic Insights & Predictive Analytics -->
+        <section id="predictiveInsightsSection" style="margin-bottom:24px;">
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <h2 class="panel-title">AI-Powered Civic Insights &amp; Trend Forecasts</h2>
+              <span class="badge badge-progress" id="forecastMethodBadge">Statistical Forecast</span>
+            </div>
+            <div class="panel-body">
+              <p id="forecastLimitationNote" style="font-size:0.86rem;color:#94A3B8;margin-bottom:18px;">
+                Forecasts are statistical estimates derived from historical database records and are not guaranteed outcomes.
+              </p>
+
+              <div class="charts-grid" style="margin-bottom:20px;">
+                <article class="panel" style="margin-bottom:0;">
+                  <div class="panel-header"><h3 class="panel-title">Historical vs. Predicted Monthly Volume (Estimate)</h3></div>
+                  <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartHistoricalVsForecast"></canvas></div></div>
+                </article>
+
+                <article class="panel" style="margin-bottom:0;">
+                  <div class="panel-header"><h3 class="panel-title">Category-Wise Next-Month Estimate</h3></div>
+                  <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="chartCategoryForecast"></canvas></div></div>
+                </article>
+              </div>
+
+              <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+                <div class="panel" style="margin-bottom:0;">
+                  <div class="panel-header"><h3 class="panel-title">Emerging Civic Issue Alerts</h3></div>
+                  <div class="panel-body" id="emergingAlertsList">
+                    <p style="font-size:0.88rem;color:#94A3B8;">Analysing baseline trends...</p>
+                  </div>
+                </div>
+
+                <div class="panel" style="margin-bottom:0;">
+                  <div class="panel-header"><h3 class="panel-title">Grounded Civic Insights</h3></div>
+                  <div class="panel-body" id="aiInsightsList">
+                    <p style="font-size:0.88rem;color:#94A3B8;">Generating insights from database records...</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel-header"><h3 class="panel-title">Administrative Recommendations</h3></div>
+                <div class="panel-body" id="adminRecommendationsList">
+                  <p style="font-size:0.88rem;color:#94A3B8;">Loading recommendations...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- All Civic Reports Management Table -->
+        <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">All Civic Reports</h2>
+              <div class="filter-bar">
+                <input
+                  type="search"
+                  id="complaintSearch"
+                  class="form-control filter-input"
+                  style="min-width:170px;"
+                  placeholder="Search reports..."
+                  aria-label="Search admin reports"
+                />
+                <select id="categoryFilter" class="form-control filter-select" style="min-width:140px;" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Roads">Roads</option>
+                  <option value="Garbage">Garbage</option>
+                  <option value="Water Supply">Water Supply</option>
+                  <option value="Drainage">Drainage</option>
+                  <option value="Electricity and Streetlights">Electricity and Streetlights</option>
+                  <option value="Public Infrastructure">Public Infrastructure</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="priorityFilter" class="form-control filter-select" style="min-width:130px;" aria-label="Filter by priority">
+                  <option value="all">All Priorities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+                <select id="prioritySortSelect" class="form-control filter-select" style="min-width:140px;" aria-label="Sort complaints">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="priority">Sort: Highest Priority</option>
+                </select>
+                <select id="statusFilter" class="form-control filter-select" style="min-width:135px;" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Issue</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="complaintsTableBody" data-include-location="false"></tbody>
+              </table>
+            </div>
+            <div id="paginationControls" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--color-border);flex-wrap:wrap;gap:12px;"></div>
+          </section>
+
+        <!-- Admin Duplicate Detection Review Panel -->
+        <section class="panel" id="duplicateReviewSection">
+          <div class="panel-header">
+            <h2 class="panel-title">Smart Duplicate Detection Review</h2>
+            <div class="filter-bar">
+              <select id="duplicateReviewFilter" class="form-control filter-select" aria-label="Filter duplicate reviews">
+                <option value="flagged">Flagged Suggestions</option>
+                <option value="confirmed_duplicate">Confirmed Duplicates</option>
+                <option value="rejected_match">Rejected Matches</option>
+                <option value="all">All Reviewed</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshDuplicatesBtn">Refresh</button>
+            </div>
+          </div>
+          <div class="panel-body" id="duplicateReviewList">
+            <p style="font-size:0.9rem;color:#94A3B8;">Loading duplicate suggestions...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Complaint Detail Modal -->
+  <div class="modal-backdrop" id="complaintDetailModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Report Details (Demo Record)</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="complaintModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

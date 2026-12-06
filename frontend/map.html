@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Civic Issue Map — CivicLens AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page-role="admin">
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Administrator navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand brand--light">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="3"/>
+            </svg>
+          </span>
+          <span>CivicLens Admin</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Municipal Console</span>
+        <a href="admin.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Analytics &amp; Queue</span>
+        </a>
+        <a href="map.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Civic Issue Map</span>
+        </a>
+        <span class="sidebar-section-label" style="margin-top:14px;">Switch View</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Citizen Dashboard</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link" data-logout>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title">Interactive Civic Issue Map</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshMapBtn">Refresh Map</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="panel">
+          <div class="panel-header">
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span> Submitted / Review</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#6366F1;"></span> Assigned / In Progress</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#10B981;"></span> Resolved</span>
+              <span class="legend-item" title="Critical Hotspot"><span class="badge badge-high">Critical Hotspot</span></span>
+              <span class="legend-item" title="High Hotspot"><span class="badge badge-medium">High Hotspot</span></span>
+              <span class="legend-item" title="Moderate Hotspot"><span class="badge badge-progress">Moderate</span></span>
+              <span class="legend-item" title="Low Hotspot"><span class="badge badge-low">Low</span></span>
+              <span class="legend-item" title="Predicted Increasing Trend"><span class="badge badge-progress" style="border:1px dashed #A855F7;">Rising Trend (Est.)</span></span>
+            </div>
+            <div class="filter-bar">
+              <select id="mapLayerMode" class="form-control filter-select" style="min-width:155px;" aria-label="Map layer mode">
+                <option value="both">Heatmap + Markers</option>
+                <option value="heatmap">Heatmap &amp; Hotspots</option>
+                <option value="markers">Markers Only</option>
+              </select>
+              <select id="mapCategoryFilter" class="form-control filter-select" aria-label="Filter map by category">
+                <option value="all">All Categories</option>
+                <option value="Roads">Roads</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Electricity and Streetlights">Electricity and Streetlights</option>
+                <option value="Public Infrastructure">Public Infrastructure</option>
+                <option value="Other">Other</option>
+              </select>
+              <select id="mapStatusFilter" class="form-control filter-select" aria-label="Filter map by status">
+                <option value="all">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+              <input type="date" id="mapStartDate" class="form-control" style="width:auto;" aria-label="Map start date" />
+              <input type="date" id="mapEndDate" class="form-control" style="width:auto;" aria-label="Map end date" />
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="map-layout">
+              <div>
+                <div id="civicMap" class="civic-map-container" role="region" aria-label="Civic complaints and hotspot map"></div>
+                <p id="mapStatusMessage" style="margin-top:10px;font-size:0.86rem;color:#94A3B8;"></p>
+              </div>
+
+              <aside>
+                <div class="panel" style="margin-bottom:18px;">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Hotspot / Complaint Details</h2>
+                  </div>
+                  <div class="panel-body" id="selectedMarkerPanel">
+                    <p style="font-size:0.9rem;color:#94A3B8;">
+                      Select a hotspot circle or complaint marker on the map to inspect details, category breakdown, and related reports.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="panel" style="margin-bottom:0;">
+                  <div class="panel-header">
+                    <h2 class="panel-title">Reports Without Coordinates</h2>
+                    <span class="badge badge-low" id="unmappedCountBadge">0</span>
+                  </div>
+                  <div class="panel-body" id="unmappedList" style="max-height:240px;overflow-y:auto;">
+                    <p style="font-size:0.88rem;color:var(--color-text-muted);">Loading...</p>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

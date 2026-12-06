@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicLens AI — Smart Civic Problem Detection &amp; Resolution Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="CivicLens AI Home">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="3"/>
+          </svg>
+        </span>
+        <span>CivicLens AI</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="transparency.html" class="nav-link">Public Transparency</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            <span>Smart City Civic Intelligence &bull; CivicLens AI 3.0</span>
+          </div>
+          <h1 class="hero-title">Building Smarter Cities Through Intelligent Civic Reporting.</h1>
+          <p class="hero-subtitle">
+            Report civic issues, track resolutions and help create cleaner, safer and better-connected communities.
+          </p>
+          <div class="hero-cta">
+            <a href="report.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Report a Civic Issue
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+          </div>
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              See the Problem. Report the Issue. Improve the City.
+            </span>
+          </div>
+        </div>
+
+        <!-- Smart City Hero Illustration -->
+        <div class="hero-visual" aria-label="Smart city civic monitoring illustration">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Smart City Civic Console</span>
+              <span class="badge badge-demo">Illustrative Preview</span>
+            </div>
+
+            <div class="hero-city-svg">
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smart city skyline with civic issue detection nodes">
+                <!-- Grid Horizon -->
+                <line x1="16" y1="184" x2="404" y2="184" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                <!-- City Buildings -->
+                <rect x="34" y="102" width="42" height="82" rx="4" fill="#1F3466" stroke="rgba(53,198,217,0.35)"/>
+                <rect x="86" y="72" width="54" height="112" rx="4" fill="#243C75" stroke="rgba(53,198,217,0.4)"/>
+                <rect x="152" y="44" width="60" height="140" rx="4" fill="#2A4688" stroke="#35C6D9" stroke-width="1.5"/>
+                <rect x="224" y="84" width="52" height="100" rx="4" fill="#1F3466" stroke="rgba(255,255,255,0.2)"/>
+                <rect x="288" y="60" width="48" height="124" rx="4" fill="#243C75" stroke="rgba(53,198,217,0.35)"/>
+                <rect x="346" y="112" width="40" height="72" rx="4" fill="#1B2E5B" stroke="rgba(255,255,255,0.18)"/>
+                <!-- Windows -->
+                <rect x="166" y="60" width="10" height="12" rx="2" fill="#35C6D9" opacity="0.8"/>
+                <rect x="188" y="60" width="10" height="12" rx="2" fill="#35C6D9" opacity="0.4"/>
+                <rect x="166" y="84" width="10" height="12" rx="2" fill="#35C6D9" opacity="0.5"/>
+                <rect x="188" y="84" width="10" height="12" rx="2" fill="#35C6D9" opacity="0.9"/>
+                <rect x="100" y="90" width="10" height="10" rx="2" fill="#35C6D9" opacity="0.65"/>
+                <rect x="118" y="90" width="10" height="10" rx="2" fill="#35C6D9" opacity="0.35"/>
+                <rect x="302" y="78" width="10" height="10" rx="2" fill="#35C6D9" opacity="0.7"/>
+                <!-- Signal Arcs & Detection Nodes -->
+                <path d="M113 58 C145 25, 215 25, 250 68" stroke="#35C6D9" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M250 68 C278 44, 300 44, 312 52" stroke="#3157D5" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="113" cy="64" r="6" fill="#35C6D9"/>
+                <circle cx="113" cy="64" r="12" stroke="#35C6D9" stroke-opacity="0.35" stroke-width="2"/>
+                <circle cx="250" cy="74" r="6" fill="#16A36A"/>
+                <circle cx="250" cy="74" r="12" stroke="#16A36A" stroke-opacity="0.35" stroke-width="2"/>
+                <circle cx="312" cy="54" r="5" fill="#F59E0B"/>
+              </svg>
+            </div>
+
+            <div class="hero-mini-grid">
+              <div class="hero-mini-stat">
+                <div class="hero-mini-label">Issue Categories</div>
+                <div class="hero-mini-value accent">4 Core + Other</div>
+              </div>
+              <div class="hero-mini-stat">
+                <div class="hero-mini-label">AI Pipeline</div>
+                <div class="hero-mini-value">Phase 3 Ready</div>
+              </div>
+              <div class="hero-mini-stat">
+                <div class="hero-mini-label">Live Tracking</div>
+                <div class="hero-mini-value">Citizen &amp; Admin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section--white" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Core Capabilities</span>
+          <h2 class="section-title">Designed for Citizens &amp; Municipal Teams</h2>
+          <p class="section-desc">
+            A unified civic operations platform built to streamline reporting, triage, and resolution across every city ward.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <h3 class="card-title">AI-Powered Issue Detection</h3>
+            <p class="card-text">
+              Prepared Python Flask vision pipeline to classify potholes, garbage, water leaks, and broken streetlights from uploaded photos.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon--accent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Smart Complaint Tracking</h3>
+            <p class="card-text">
+              Structured ticket IDs, priority levels, and clear status stages from submission to municipal resolution.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon--success">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Interactive City Map</h3>
+            <p class="card-text">
+              Location-tagged civic reports enabling ward-level visibility and faster field crew dispatch to exact coordinates.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Civic Analytics</h3>
+            <p class="card-text">
+              Administrator dashboards highlighting pending backlogs, category distributions, and infrastructure hotspots.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Workflow</span>
+          <h2 class="section-title">How CivicLens AI Works</h2>
+          <p class="section-desc">
+            Four clear steps turning everyday citizen observations into actionable municipal work orders.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3 class="card-title">Capture the problem.</h3>
+            <p class="card-text">
+              Photograph damaged roads, garbage accumulation, water leaks, or faulty streetlights directly on site.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3 class="card-title">Submit a report.</h3>
+            <p class="card-text">
+              Add location details, category, and description through a clean, mobile-ready reporting interface.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3 class="card-title">AI analyses the issue.</h3>
+            <p class="card-text">
+              The Python vision &amp; text service suggests the issue category and recommends a priority level.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h3 class="card-title">Track the resolution.</h3>
+            <p class="card-text">
+              Monitor real-time status updates from Pending to In Progress and Resolved in your citizen dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Civic Statistics Section -->
+    <section class="stats-band" aria-label="Live platform statistics">
+      <div class="container">
+        <div class="stats-band-header">
+          <div>
+            <h2 style="font-size:1.65rem;font-weight:800;margin-bottom:4px;">Live Civic Transparency Metrics</h2>
+            <p style="color:rgba(255,255,255,0.75);font-size:0.95rem;" id="landingStatsSubtitle">
+              Real-time counts queried from the CivicLens AI database.
+            </p>
+          </div>
+          <a href="transparency.html" class="btn btn-outline btn-sm" style="color:#FFFFFF;border-color:rgba(255,255,255,0.35);">
+            Open Transparency Dashboard &rarr;
+          </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="landingTotalReports">0</div>
+            <div class="stat-label">Total civic complaints reported</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="landingResolvedReports">0</div>
+            <div class="stat-label">Complaints resolved</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="landingActiveReports">0</div>
+            <div class="stat-label">Active &amp; pending complaints</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="landingResolutionRate">0%</div>
+            <div class="stat-label">Overall resolution rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Platform Benefits -->
+    <section class="section section--white" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About CivicLens AI</span>
+          <h2 class="section-title">Built for Transparent Urban Governance</h2>
+          <p class="section-desc">
+            CivicLens AI combines citizen reporting, AI-assisted categorization, duplicate detection, hotspot heatmaps, predictive analytics, and a public transparency portal.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="benefit-item">
+            <div class="benefit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Faster Municipal Triage</h3>
+              <p class="card-text">Standardized photo evidence and location metadata reduce manual inspection delays.</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">End-to-End Accountability</h3>
+              <p class="card-text">Citizens can track every complaint ID through clear, auditable resolution stages.</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Modular Cloud Architecture</h3>
+              <p class="card-text">Clean separation between static frontend, Node.js/Express backend, MongoDB Atlas, and Python AI microservice.</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Ready for AI Expansion</h3>
+              <p class="card-text">Dedicated Flask service prepared for Phase 3 computer-vision classification and severity scoring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand brand--light" style="margin-bottom:14px;">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <circle cx="12" cy="11" r="3"/>
+              </svg>
+            </span>
+            <span>CivicLens AI</span>
+          </a>
+          <p style="font-size:0.9rem;max-width:300px;">
+            See the Problem. Report the Issue. Improve the City. Smart civic problem detection and resolution platform.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="transparency.html">Public Transparency</a></li>
+            <li><a href="dashboard.html">Citizen Dashboard</a></li>
+            <li><a href="report.html">Report an Issue</a></li>
+            <li><a href="complaints.html">Complaints Directory</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform Capabilities</h4>
+          <ul class="footer-links">
+            <li><span>AI Issue Categorization</span></li>
+            <li><span>Hotspot &amp; Duplicate Detection</span></li>
+            <li><span>Predictive Insights &amp; Assistant</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CivicLens AI. Built for Smart City Innovation.</span>
+        <span>CivicLens AI 3.0 &bull; Smart Civic Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
