@@ -104,5 +104,5 @@ def file_too_large(_error):
 
 if __name__ == "__main__":
     port = int(os.environ.get("AI_SERVICE_PORT", 5001))
-    debug_mode = os.environ.get("NODE_ENV", "development") == "development"
+    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
     app.run(host="127.0.0.1", port=port, debug=debug_mode)

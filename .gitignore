@@ -9,6 +9,7 @@ ai-service/venv/
 ai-service/.venv/
 __pycache__/
 *.pyc
+*.pyo
 *.py[cod]
 *$py.class
 
@@ -20,12 +21,15 @@ backend/.env
 ai-service/.env
 
 # Uploads, logs, backups & runtime artifacts
+uploads/*
+!uploads/.gitkeep
 backend/uploads/*
 !backend/uploads/.gitkeep
 *.log
 npm-debug.log*
 *.zip
 *.bak
+*.old
 *.tmp
 *.dump
 dist/
@@ -34,5 +38,6 @@ build/
 # OS & IDE
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/

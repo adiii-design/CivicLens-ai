@@ -463,4 +463,4 @@ The following improvements are planned for future iterations:
 5. Open a Pull Request describing the changes and test results.
 
 ### License
-No root `LICENSE` file is currently present in the repository (a final repository-wide license is yet to be selected; `backend/package.json` lists `MIT`).
+This project is licensed under the [MIT License](LICENSE).
