@@ -1,4 +1,3 @@
-<div align="center">
 
 # CivicLens AI
 
@@ -7,15 +6,10 @@
 A full-stack civic problem reporting, geospatial analytics, and public transparency platform powered by **Node.js**, **Express**, **MongoDB**, and a **Python Flask AI** service.
 
 [![Repository](https://img.shields.io/badge/GitHub-adiii--design%2FCivicLens--ai-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/adiii-design/CivicLens-ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/adiii-design/CivicLens-ai?style=for-the-badge&color=3B82F6&label=Last%20Commit)](https://github.com/adiii-design/CivicLens-ai/commits/main)
 [![Languages](https://img.shields.io/badge/Stack-JS%20%7C%20Python%20%7C%20HTML%20%7C%20CSS-4F46E5?style=for-the-badge)](https://github.com/adiii-design/CivicLens-ai)
 [![Status](https://img.shields.io/badge/Status-Active%20Development-10B981?style=for-the-badge)](https://github.com/adiii-design/CivicLens-ai)
 
-[About](#about-the-project) • [Features](#key-features) • [Architecture](#system-architecture) • [Setup](#installation-and-setup) • [API Docs](#api-documentation) • [Testing](#testing)
-
-
-</div>
 ---
 
 ## Table of Contents
@@ -107,14 +101,11 @@ CivicLens AI provides:
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-4.19-0F172A?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Mongoose](https://img.shields.io/badge/Mongoose-8.5-880000?style=for-the-badge)](https://mongoosejs.com/)
-[![Axios](https://img.shields.io/badge/Axios-1.7-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
 
 ### AI / Machine Learning
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0+-0F172A?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-InferenceClient-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/)
-[![NumPy](https://img.shields.io/badge/NumPy-2.2+-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
-[![Pillow](https://img.shields.io/badge/Pillow-11.0+-4F46E5?style=for-the-badge)](https://python-pillow.org/)
 
 ### Database & Security
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas_%2F_Local-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
@@ -180,7 +171,6 @@ CivicLens-ai/
 │   └── *.html                  # 9 pages (index, login, register, dashboard, report, complaints, transparency, admin, map)
 ├── .env.example                # Root backend environment template
 ├── .gitignore                  # Excludes .env, node_modules, venv, logs, uploads, backups
-├── LICENSE                     # MIT License
 └── README.md                   # Project documentation
 ```
 
@@ -469,7 +459,5 @@ The `backend/tests/` directory contains unit, RBAC, and live end-to-end test sui
 <div align="center">
 
 Built with transparency and civic accountability in mind — **CivicLens AI**
-
-[Report an Issue](https://github.com/adiii-design/CivicLens-ai/issues) • [View Repository](https://github.com/adiii-design/CivicLens-ai)
 
 </div>
