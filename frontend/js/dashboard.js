@@ -463,11 +463,6 @@
         if (nameEl) nameEl.textContent = currentUser.name;
         if (avatarEl) avatarEl.textContent = getInitials(currentUser.name);
         if (welcomeEl) welcomeEl.textContent = `Welcome back, ${currentUser.name}`;
-        if (currentUser.role === 'admin') {
-          document.querySelectorAll('[data-admin-only]').forEach((el) => {
-            el.style.display = '';
-          });
-        }
       }
     } catch (error) {
       if (error.status === 401) {
