@@ -48,7 +48,6 @@ Clear complaint tracking builds accountability: citizens can verify when a repor
 - **Administrators** can inspect live KPIs, review duplicate suggestions, visualize complaint hotspots on an interactive map, update statuses/assignments/priorities with audit history, and review trend forecasts.
 - **The Public** can view aggregated, privacy-safe resolution metrics on a login-free Public Transparency Dashboard.
 
-> **Note:** CivicLens AI is an academic and hackathon software project. It is not affiliated with, deployed by, or integrated into any official government system.
 
 ---
 
